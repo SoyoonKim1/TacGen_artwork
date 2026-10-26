@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4f0">
+  <title>광주AX밸리 제안서 · 작품 탐색</title>
+  <style>
+    :root{--ink:#202522;--muted:#747b75;--line:#e6e8e2;--paper:#fff;--canvas:#f5f4f0;--green:#315b43;--green2:#e9f0e9;--amber:#946523;--amber-bg:#fff4df;--shadow:0 10px 34px #2025220c}
+    *{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:Inter,"Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px}button,input{font:inherit}button{cursor:pointer} .shell{min-height:100vh;max-width:1600px;margin:auto;padding:0 30px 32px}
+    header{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfe2dc}.brand{display:flex;align-items:center;gap:11px;font-weight:750;font-size:18px;letter-spacing:-.04em}.logo{width:34px;height:34px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:17px}.header-right{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}.live-dot{width:7px;height:7px;background:#5d9870;border-radius:50%;box-shadow:0 0 0 4px #5d98701a}
+    .intro{padding:25px 0 22px;display:flex;justify-content:space-between;align-items:end}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:750;color:var(--green);margin-bottom:9px}.intro h1{font-size:26px;letter-spacing:-.055em;margin:0 0 6px}.intro p{margin:0;color:var(--muted);font-size:13px}.mode-tag{border:1px solid #d8e1d8;background:#f7faf6;color:var(--green);padding:8px 12px;border-radius:999px;font-size:11px;font-weight:650}
+    .layout{display:grid;grid-template-columns:250px minmax(420px,1fr) 330px;gap:18px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.side{padding:18px}.section-title{font-size:12px;font-weight:750;letter-spacing:-.01em}.section-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:5px}.library{display:grid;gap:9px;margin-top:15px}.work-card{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:8px;display:flex;text-align:left;gap:11px;align-items:center;transition:.16s}.work-card:hover{border-color:#a8b9a9;transform:translateY(-1px)}.work-card.active{border-color:var(--green);box-shadow:0 0 0 2px #315b4312;background:#fbfdfb}.work-card img{width:62px;height:62px;object-fit:cover;border-radius:8px;background:#eee}.work-meta{min-width:0}.work-meta strong{display:block;font-size:12px;line-height:1.45}.work-meta span{display:block;color:var(--muted);font-size:10px;margin-top:4px}.mini-count{display:inline-block!important;color:var(--green)!important;background:var(--green2);border-radius:20px;padding:3px 7px;margin-top:7px!important}
+    .library-foot{border-top:1px solid var(--line);margin-top:18px;padding-top:14px;color:var(--muted);font-size:10px;line-height:1.55}.library-foot b{color:var(--ink)}
+    .center{min-width:0}.work-head{padding:19px 21px 14px;display:flex;justify-content:space-between;align-items:start}.work-head h2{font-size:17px;margin:0 0 5px;letter-spacing:-.04em}.work-head p{margin:0;color:var(--muted);font-size:11px}.view-toggle{border:1px solid var(--line);border-radius:9px;padding:4px;display:flex;gap:2px;background:#f8f9f6}.view-toggle button{border:0;background:transparent;color:var(--muted);font-size:10px;border-radius:6px;padding:7px 9px}.view-toggle button.active{background:white;color:var(--ink);box-shadow:0 1px 3px #00000012}.stage-wrap{margin:0 14px;background:#f0f1ed;border:1px solid #e7e9e3;border-radius:12px;min-height:390px;height:min(56vh,600px);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}.stage-box{position:relative;display:inline-block;max-width:100%;max-height:100%;line-height:0}.stage-box img{display:block;max-width:100%;max-height:min(56vh,600px);width:auto;height:auto;object-fit:contain;border-radius:3px;user-select:none}.stage-box svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.region-shape{fill:#56a36c30;stroke:#195e36;stroke-width:3;vector-effect:non-scaling-stroke}.point-marker{position:absolute;width:15px;height:15px;border-radius:50%;border:3px solid white;background:#da6947;box-shadow:0 2px 8px #1117;transform:translate(-50%,-50%);display:none;z-index:2;pointer-events:none}.stage-hint{position:absolute;left:14px;bottom:12px;background:#202522c9;color:#fff;border-radius:7px;padding:7px 10px;font-size:10px;backdrop-filter:blur(5px)}
+    .image-caption{padding:11px 20px 16px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px}.legend{display:flex;gap:13px;align-items:center}.legend span{display:flex;gap:6px;align-items:center}.swatch{width:9px;height:9px;border-radius:3px;background:#56a36c66;border:1px solid #195e36}.dot{width:8px;height:8px;border-radius:50%;background:#da6947}
+    .question-box{padding:16px 18px 17px;border-top:1px solid var(--line)}.question-label{font-weight:700;font-size:12px;margin-bottom:9px}.question-row{display:flex;gap:8px}.question-row input{flex:1;min-width:0;height:42px;border:1px solid #dfe3dc;border-radius:9px;padding:0 12px;outline:none}.question-row input:focus{border-color:#78977f;box-shadow:0 0 0 3px #315b4310}.ask{background:var(--green);color:white;border:0;border-radius:9px;padding:0 15px;font-weight:700}.ask:disabled{opacity:.55;cursor:wait}.suggestions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.suggestions button{border:1px solid var(--line);background:#fafbf9;border-radius:20px;color:#555e57;font-size:10px;padding:6px 9px}.suggestions button:hover{border-color:#b6c6b8;color:var(--green)}
+    .right{display:grid;gap:14px}.answer-panel{padding:18px;min-height:220px}.answer-top{display:flex;align-items:center;justify-content:space-between}.answer-top h3{font-size:12px;margin:0}.label-pill{font-size:9px;font-weight:700;color:var(--amber);background:var(--amber-bg);padding:5px 8px;border-radius:20px}.answer-placeholder{margin-top:24px;padding:17px 13px;text-align:center;color:var(--muted);background:#f8f9f6;border:1px dashed #dfe3dc;border-radius:10px;font-size:11px;line-height:1.65}.answer-placeholder .spark{font-size:19px;display:block;margin-bottom:6px;color:#809484}.answer-copy{font-size:13px;line-height:1.75;letter-spacing:-.02em;margin:18px 0 0}.answer-meta{border-top:1px solid var(--line);margin-top:15px;padding-top:11px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}.answer-error{color:#a33b35;background:#fff3f1;border:1px solid #f2d5d1;border-radius:9px;padding:11px;margin-top:15px;font-size:11px;line-height:1.5}.regions-panel{padding:17px}.regions-head{display:flex;align-items:baseline;justify-content:space-between}.regions-head h3{font-size:12px;margin:0}.regions-head span{color:var(--muted);font-size:10px}.region-list{display:grid;gap:4px;margin-top:11px;max-height:280px;overflow:auto;padding-right:2px}.region-row{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;border-radius:7px;padding:7px 8px;color:#39413b}.region-row:hover,.region-row.active{background:#f1f5f0}.rid{font-size:9px;color:#849087;font-variant-numeric:tabular-nums;min-width:28px}.rlabel{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.rscore{font-size:9px;color:#8c948d}.bottom-note{font-size:10px;color:var(--muted);line-height:1.55;padding:12px 2px 0}
+    .loading{color:var(--muted);font-size:12px;padding:20px}.notice{display:flex;gap:9px;align-items:flex-start;background:#f4f6f1;border:1px solid #e4e9e0;border-radius:10px;padding:11px 12px;color:#59645b;font-size:10px;line-height:1.55;margin-top:14px}.notice .i{color:var(--green);font-weight:800}.footer{padding:17px 2px;color:#929991;font-size:10px;display:flex;justify-content:space-between}
+    @media(max-width:1120px){.layout{grid-template-columns:220px minmax(350px,1fr)}.right{grid-column:2;grid-template-columns:1fr 1fr}.answer-panel{min-height:190px}.regions-panel{min-height:190px}.region-list{max-height:180px}}
+    @media(max-width:760px){.shell{padding:0 14px 20px}header{height:64px}.header-right .status-text{display:none}.intro{padding:21px 0 17px;align-items:start;gap:10px}.intro h1{font-size:21px}.intro p{font-size:11px;line-height:1.5;max-width:330px}.mode-tag{font-size:9px;padding:7px 9px;white-space:nowrap}.layout{display:flex;flex-direction:column;gap:12px}.left,.center,.right{width:100%}.left{order:0}.library{grid-template-columns:1fr 1fr}.work-card{gap:7px;padding:6px}.work-card img{width:48px;height:48px}.work-meta strong{font-size:10px}.work-meta span{font-size:9px}.library-foot{display:none}.work-head{padding:15px 15px 12px}.work-head h2{font-size:15px}.stage-wrap{margin:0 9px;min-height:270px;height:48vh}.stage-box img{max-height:48vh}.image-caption{padding:10px 13px}.question-box{padding:13px}.right{order:2;display:grid;grid-template-columns:1fr}.regions-panel{order:2}.answer-panel{min-height:150px}.answer-placeholder{margin-top:15px}.region-list{max-height:200px}.footer{font-size:9px}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><div class="logo">T</div><span>Artwork Region-Object Segmentation & Semantic Description</span></div>
+      <div class="header-right"><span class="live-dot"></span><span class="status-text">내 컴퓨터에서 실행 중</span><span>·</span><span>Preview 0.1</span></div>
+    </header>
+    <section class="intro">
+      <div><div class="eyebrow">Artwork explorer</div><h1>작품을 살펴보고 질문해 보세요</h1><p>이미 분할된 작품에서 위치를 선택하면 해당 영역에 대해 답변합니다.</p></div>
+      <div class="mode-tag">SAM 3 분할 라이브러리</div>
+    </section>
+    <main class="layout">
+      <aside class="panel side left">
+        <div class="section-title">작품 라이브러리</div>
+        <div class="section-note">분할 결과가 준비된 작품을 선택하세요.</div>
+        <div id="library" class="library"><div class="loading">라이브러리를 불러오는 중…</div></div>
+        <div class="library-foot"><b>현재 모드</b><br>저장된 이미지와 SAM 3 JSON을 사용합니다. 질문 답변은 검수 전 분할 후보를 바탕으로 생성됩니다.</div>
+      </aside>
+
+      <section class="panel center">
+        <div class="work-head"><div><h2 id="work-title">작품을 선택해 주세요</h2><p id="work-subtitle">라이브러리에서 작품을 고르면 이미지가 표시됩니다.</p></div><div class="view-toggle"><button id="original-btn" class="active" type="button">원본</button><button id="overlay-btn" type="button">분할 보기</button></div></div>
+        <div class="stage-wrap" id="stage-wrap"><div class="stage-box" id="stage-box"><img id="artwork-image" alt="선택한 작품 이미지"><svg id="highlight-svg" aria-hidden="true"></svg><span id="point-marker" class="point-marker"></span></div><div class="stage-hint">이미지에서 궁금한 위치를 클릭하세요</div></div>
+        <div class="image-caption"><div class="legend"><span><i class="swatch"></i>선택 영역</span><span><i class="dot"></i>선택한 위치</span></div><span id="image-size">—</span></div>
+        <form id="question-form" class="question-box"><div class="question-label">이 작품에 대해 질문하기</div><div class="question-row"><input id="question-input" type="text" placeholder="예: 이 위치에는 무엇이 있나요?" maxlength="300"><button id="ask-button" class="ask" type="submit">질문하기&nbsp; ↗</button></div><div class="suggestions"><button type="button" data-question="이 위치에는 무엇이 있나요?">이 위치에는 무엇이 있나요?</button><button type="button" data-question="이 영역은 화면 어디에 있나요?">화면 어디에 있나요?</button><button type="button" data-question="주변 영역과 어떤 관계인가요?">주변 관계 보기</button></div></form>
+      </section>
+
+      <aside class="right">
+        <section id="answer-panel" class="panel answer-panel"><div class="answer-top"><h3>답변</h3><span id="answer-badge" class="label-pill" hidden>검수 전 후보 기반</span></div><div id="answer-content" class="answer-placeholder"><span class="spark">✳</span>이미지에서 위치를 선택하고<br>질문을 입력해 주세요.</div></section>
+        <section class="panel regions-panel"><div class="regions-head"><h3>분할 영역</h3><span id="region-count">—</span></div><div id="region-list" class="region-list"><div class="section-note">작품을 선택하면 영역 목록이 표시됩니다.</div></div><div class="bottom-note">영역을 누르면 해당 영역 중심을 선택합니다.</div></section>
+      </aside>
+    </main>
+    <div class="notice"><span class="i">i</span><span>SAM 3 자동 분할 결과는 검수 전 후보입니다. 모델이 붙인 레이블이 실제 대상을 정확히 나타내지 않을 수 있습니다. 답변은 저장된 JSON과 영역 위치를 바탕으로 생성됩니다.</span></div>
+    <footer class="footer"><span>Region 기반 작품 탐색 프로토타입</span><span>Local only · 데이터는 이 컴퓨터에서 처리됩니다</span></footer>
+  </div>
+  <script>
+    const state = {library: [], dataset: null, data: null, x: null, y: null, regionId: null, overlay: false};
+    const $ = (id) => document.getElementById(id);
+    async function api(url, options) {
+      const response = await fetch(url, options);
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || `요청 실패 (${response.status})`);
+      return payload;
+    }
+    function escapeHtml(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    async function loadLibrary() {
+      try {
+        state.library = await api('/api/library');
+        $('library').innerHTML = state.library.map(item => `<button class="work-card" data-id="${escapeHtml(item.id)}" type="button"><img src="${item.image_url}" alt=""><span class="work-meta"><strong>${escapeHtml(item.title)}</strong><span>${escapeHtml(item.artist)}</span><span class="mini-count">${item.region_count}개 분할 영역</span></span></button>`).join('');
+        document.querySelectorAll('.work-card').forEach(button => button.addEventListener('click', () => selectDataset(button.dataset.id)));
+        if (state.library.length) selectDataset(state.library[0].id);
+      } catch (error) { $('library').innerHTML = `<div class="answer-error">${escapeHtml(error.message)}</div>`; }
+    }
+    async function selectDataset(datasetId) {
+      try {
+        const item = state.library.find(entry => entry.id === datasetId);
+        const data = await api(`/api/artwork/${datasetId}/json`);
+        state.dataset = item; state.data = data; state.x = null; state.y = null; state.regionId = null;
+        document.querySelectorAll('.work-card').forEach(button => button.classList.toggle('active', button.dataset.id === datasetId));
+        $('work-title').textContent = item.title;
+        $('work-subtitle').textContent = `${item.artist} · SAM 3 · ${item.region_count}개 영역`;
+        $('image-size').textContent = `${item.width} × ${item.height}`;
+        const image = $('artwork-image');
+        image.src = item.image_url; image.alt = `${item.title} 작품 이미지`;
+        image.onload = () => { $('highlight-svg').setAttribute('viewBox', `0 0 ${image.naturalWidth} ${image.naturalHeight}`); clearHighlight(); };
+        renderRegions();
+        $('answer-content').className = 'answer-placeholder';
+        $('answer-content').innerHTML = '<span class="spark">✳</span>이미지에서 위치를 선택하고<br>질문을 입력해 주세요.';
+        $('answer-badge').hidden = true;
+        $('point-marker').style.display = 'none';
+      } catch (error) { showError(error.message); }
+    }
+    function renderRegions() {
+      const regions = state.data?.regions || [];
+      $('region-count').textContent = `${regions.length}개`;
+      $('region-list').innerHTML = regions.map(region => `<button class="region-row" data-region="${escapeHtml(region.region_id)}" type="button"><span class="rid">${escapeHtml(region.region_id)}</span><span class="rlabel">${escapeHtml(region.label || '이름 없는 영역')}</span><span class="rscore">${region.confidence == null ? '' : Number(region.confidence).toFixed(2)}</span></button>`).join('');
+      document.querySelectorAll('.region-row').forEach(button => button.addEventListener('click', () => selectRegion(button.dataset.region)));
+    }
+    function selectRegion(regionId) {
+      const region = state.data.regions.find(entry => entry.region_id === regionId);
+      if (!region) return;
+      state.regionId = regionId;
+      state.x = region.polygon.reduce((sum, point) => sum + point[0], 0) / region.polygon.length;
+      state.y = region.polygon.reduce((sum, point) => sum + point[1], 0) / region.polygon.length;
+      showPoint(state.x, state.y);
+      document.querySelectorAll('.region-row').forEach(button => button.classList.toggle('active', button.dataset.region === regionId));
+    }
+    function showPoint(x, y) {
+      const marker = $('point-marker'); marker.style.left = `${x * 100}%`; marker.style.top = `${y * 100}%`; marker.style.display = 'block';
+    }
+    function clearHighlight() { $('highlight-svg').innerHTML = ''; }
+    function drawPolygon(polygon) {
+      clearHighlight();
+      if (!polygon?.length || !$('artwork-image').naturalWidth) return;
+      const width = $('artwork-image').naturalWidth, height = $('artwork-image').naturalHeight;
+      const points = polygon.map(([x,y]) => `${x * width},${y * height}`).join(' ');
+      $('highlight-svg').innerHTML = `<polygon class="region-shape" points="${points}"></polygon>`;
+    }
+    function showError(message) {
+      $('answer-content').className = 'answer-error'; $('answer-content').textContent = message;
+      $('answer-badge').hidden = true;
+    }
+    $('artwork-image').addEventListener('click', event => {
+      const rect = event.currentTarget.getBoundingClientRect();
+      state.x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+      state.y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+      state.regionId = null; showPoint(state.x, state.y); clearHighlight();
+      document.querySelectorAll('.region-row').forEach(button => button.classList.remove('active'));
+    });
+    document.querySelectorAll('.suggestions button').forEach(button => button.addEventListener('click', () => { $('question-input').value = button.dataset.question; $('question-input').focus(); }));
+    $('question-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const question = $('question-input').value.trim();
+      if (state.x == null || state.y == null) { showError('먼저 작품 이미지에서 궁금한 위치를 클릭하거나 오른쪽 영역 목록에서 영역을 선택해 주세요.'); return; }
+      if (!question) { $('question-input').focus(); return; }
+      $('ask-button').disabled = true; $('ask-button').textContent = '답변 중…';
+      $('answer-content').className = 'answer-placeholder'; $('answer-content').textContent = '선택한 영역을 살펴보고 있습니다…';
+      try {
+        const result = await api('/api/answer', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({dataset_id:state.dataset.id,x:state.x,y:state.y,question})});
+        const selected = result.selected_region;
+        if (!selected) {
+          $('answer-content').className = 'answer-copy'; $('answer-content').textContent = '선택한 위치에 분할된 영역이 없습니다. 이미지의 다른 위치를 선택해 주세요.';
+          $('answer-badge').hidden = true; clearHighlight();
+        } else {
+          $('answer-content').className = 'answer-copy'; $('answer-content').textContent = result.answer;
+          $('answer-badge').hidden = selected.approval === 'approved';
+          drawPolygon(result.highlight_polygon);
+          state.regionId = selected.region_id;
+          document.querySelectorAll('.region-row').forEach(button => button.classList.toggle('active', button.dataset.region === selected.region_id));
+        }
+        const meta = document.createElement('div'); meta.className = 'answer-meta';
+        meta.innerHTML = `<span>${selected ? `${escapeHtml(selected.region_id)} · ${escapeHtml(selected.label)}` : '영역 미선택'}</span><span>JSON 기반 답변</span>`;
+        $('answer-content').appendChild(meta);
+      } catch (error) { showError(error.message); }
+      finally { $('ask-button').disabled = false; $('ask-button').innerHTML = '질문하기&nbsp; ↗'; }
+    });
+    $('original-btn').addEventListener('click', () => setOverlay(false));
+    $('overlay-btn').addEventListener('click', () => setOverlay(true));
+    function setOverlay(value) {
+      state.overlay = value;
+      $('artwork-image').src = value ? state.dataset.overlay_url : state.dataset.image_url;
+      $('original-btn').classList.toggle('active', !value); $('overlay-btn').classList.toggle('active', value);
+      $('artwork-image').onload = () => { $('highlight-svg').setAttribute('viewBox', `0 0 ${$('artwork-image').naturalWidth} ${$('artwork-image').naturalHeight}`); if (state.regionId) { const region=state.data.regions.find(entry=>entry.region_id===state.regionId); if(region) drawPolygon(region.polygon); } };
+    }
+    loadLibrary();
+  </script>
+</body>
+</html>

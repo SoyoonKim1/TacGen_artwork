@@ -12,11 +12,21 @@ python -m tacgen.cli examples/artwork.json --point 0.5 0.6 --question "인물은
 python -m unittest discover -s tests -v
 ```
 
-The output map contains a 60 x 40 matrix of Region IDs (0 is background). The point coordinates are normalized to [0, 1] with top-left origin. Answers quote approved evidence chunks and include the selected region polygon for a UI to highlight.
+The output map contains a 60 x 40 matrix of Region IDs (0 is background). The point coordinates are normalized to [0, 1] with top-left origin. Point answers describe the selected region and include its polygon for a UI to highlight. SAM 3 regions are presented as unreviewed candidates; geometry-based relations are only included when the question asks about relationships.
 
 ## Current boundary
 
-The included demo annotations are synthetic. A SAM 3 inference adapter is available, but the model package/checkpoint are not bundled and inference has not yet been run in this environment. Until it runs, the segmenter input remains curator-provided polygon JSON. The answerer is an evidence selector with a Korean response template, not an LLM. See [docs/PROTOTYPE_PLAN.md](docs/PROTOTYPE_PLAN.md) for the proposal mapping, data contract, roadmap and evaluation plan.
+The included demo annotations are synthetic. SAM 3 inference outputs are stored as prompt-based candidate annotations; the model package/checkpoint are not bundled. The answerer uses structured annotations and a Korean response template, not an LLM. See [docs/PROTOTYPE_PLAN.md](docs/PROTOTYPE_PLAN.md) for the proposal mapping, data contract, roadmap and evaluation plan.
+
+## Local web app
+
+The local library app serves the existing SAM 3 results for Sunflowers and Bedroom. Select an artwork, click a location or a listed region, and ask a question. The answer and region highlight are based on the stored JSON. This app uses the existing results because the current Python environment does not include the official `sam3` package needed to run new segmentation from an upload.
+
+```powershell
+python scripts/web_app.py
+```
+
+Open `http://127.0.0.1:8765` in a browser. The server listens on localhost and serves the bundled library files from this repository.
 
 ## SAM 3 segmentation for multiple artworks
 

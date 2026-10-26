@@ -101,10 +101,9 @@ def semantic_chunks(data: dict[str, Any]) -> list[dict[str, Any]]:
         if body:
             chunks.append({"chunk_id": f"{artwork['artwork_id']}:context:{index+1}", "kind": "artwork_context", "text": body, "artwork_id": artwork["artwork_id"], "region_ids": [], "source_id": source.get("source_id"), "approval": source.get("approval", "unreviewed")})
     for region in data["regions"]:
-        statements = [region.get("description", "").strip()]
-        for relation in region.get("relations", []):
-            statements.append(f"{region['region_id']} {relation['relation']} {relation['target_region_id']}")
-        body = " ".join(statement for statement in statements if statement)
+        # Relations stay structured. Joining every candidate into one chunk
+        # makes unrelated geometry dominate ordinary "what is here?" answers.
+        body = region.get("description", "").strip()
         if body:
             chunks.append({"chunk_id": f"{artwork['artwork_id']}:{region['region_id']}:description", "kind": "region_description", "text": body, "artwork_id": artwork["artwork_id"], "region_ids": [region["region_id"]], "source_id": region.get("source_id"), "approval": region.get("approval", "unreviewed")})
         sensory = region.get("sensory_profile")
@@ -129,24 +128,134 @@ def resolve_point(result: PrototypeResult, x: float, y: float) -> str | None:
     return None if rid == "0" else rid
 
 
+def _question_intent(question: str) -> str:
+    if any(word in question for word in ("관계", "옆", "주변", "왼쪽", "오른쪽", "위에", "아래", "겹쳐", "포함")):
+        return "relation"
+    if any(word in question for word in ("어디", "어느 쪽", "어느곳", "어느 곳")):
+        return "location"
+    return "what"
+
+
+def _position_label(region: dict[str, Any]) -> str:
+    polygon = region["polygon"]
+    x = sum(float(point[0]) for point in polygon) / len(polygon)
+    y = sum(float(point[1]) for point in polygon) / len(polygon)
+
+    horizontal = "왼쪽" if x < 1 / 3 else "오른쪽" if x >= 2 / 3 else "중앙"
+    vertical = "위쪽" if y < 1 / 3 else "아래쪽" if y >= 2 / 3 else "중앙"
+    if horizontal == vertical == "중앙":
+        return "화면 중앙 부근"
+    if horizontal == "중앙":
+        return f"화면 중앙의 {vertical}"
+    if vertical == "중앙":
+        return f"화면 {horizontal} 중앙 높이"
+    return f"화면 {vertical} {horizontal}"
+
+
+def _relation_sentence(region: dict[str, Any], relation: dict[str, Any], by_id: dict[str, dict[str, Any]]) -> str | None:
+    target = by_id.get(relation.get("target_region_id"))
+    if target is None:
+        return None
+    source_label = region.get("label", region["region_id"])
+    target_label = target.get("label", target["region_id"])
+    phrase = {
+        "above": f"{target_label}보다 위쪽",
+        "below": f"{target_label}보다 아래쪽",
+        "left_of": f"{target_label}보다 왼쪽",
+        "right_of": f"{target_label}보다 오른쪽",
+        "overlaps": f"{target_label}과 겹치는",
+        "contains": f"{target_label}을(를) 포함하는",
+        "inside": f"{target_label} 안에 있는",
+    }.get(relation.get("relation"))
+    if phrase is None:
+        return None
+    if relation.get("relation") in ("overlaps", "contains", "inside"):
+        return f"{source_label} 영역은 {phrase} 관계 후보입니다."
+    return f"{source_label} 영역은 {phrase} 위치 관계 후보입니다."
+
+
 def answer(result: PrototypeResult, region_id: str | None, question: str) -> dict[str, Any]:
-    """Return region-scoped, extractive evidence; deliberately no invented LLM answer."""
+    """Answer from region annotations while presenting SAM 3 output as candidates."""
     by_id = {r["region_id"]: r for r in result.regions}
     if region_id is not None and region_id not in by_id:
         raise ValueError(f"Unknown region_id: {region_id}")
     tokens = {t.lower() for t in re.findall(r"[\w가-힣]+", question) if len(t) > 1}
-    candidates = [c for c in result.chunks if region_id is None or not c["region_ids"] or region_id in c["region_ids"]]
+
+    if region_id is not None:
+        region = by_id[region_id]
+        label = region.get("label") or region.get("source_prompt") or "이름이 지정되지 않은 영역"
+        is_candidate = region.get("approval") != "approved"
+        source_prompt = region.get("source_prompt")
+        if is_candidate:
+            prefix = f"SAM 3가 '{label}' 후보 영역으로 분할했습니다."
+            if source_prompt and source_prompt.lower() != label.lower():
+                prefix += f" 사용한 프롬프트는 '{source_prompt}'입니다."
+        else:
+            prefix = f"이 영역은 '{label}'입니다."
+        if is_candidate:
+            prefix += " 자동 분석 결과이므로 실제 대상과 다를 수 있습니다."
+
+        intent = _question_intent(question)
+        selected: list[dict[str, Any]] = []
+        if intent == "relation":
+            relations = [r for r in region.get("relations", []) if r.get("target_region_id") in by_id]
+            matching = [r for r in relations
+                        if by_id[r["target_region_id"]].get("label", "").lower() in question.lower()]
+            if matching:
+                relations = matching
+            requested_direction = next((direction for cue, direction in (
+                ("왼쪽", "left_of"), ("오른쪽", "right_of"), ("위에", "above"),
+                ("위쪽", "above"), ("아래", "below"), ("겹쳐", "overlaps"),
+                ("포함", "contains"),
+            ) if cue in question), None)
+            if requested_direction:
+                directional = [r for r in relations if r.get("relation") == requested_direction]
+                if directional:
+                    relations = directional
+            relations = sorted(relations, key=lambda r: (float(r.get("confidence", 0.0)), r.get("target_region_id", "")), reverse=True)
+            descriptions = [sentence for relation in relations[:3]
+                            if (sentence := _relation_sentence(region, relation, by_id))]
+            text = prefix
+            if descriptions:
+                text += " 마스크 위치로 계산한 관계 후보입니다: " + " ".join(descriptions)
+            else:
+                text += " 비교할 관계 후보가 없습니다."
+        elif intent == "location":
+            text = prefix + f" 영역 중심은 {_position_label(region)}에 있습니다."
+            description = next((c for c in result.chunks
+                                 if c["kind"] == "region_description" and region_id in c["region_ids"]), None)
+            if description:
+                selected = [description]
+                text += " " + description["text"]
+        else:
+            text = prefix
+            if region.get("confidence") is not None:
+                text += f" SAM 3 분할 점수는 {float(region['confidence']):.2f}입니다."
+            description = next((c for c in result.chunks
+                                 if c["kind"] == "region_description" and region_id in c["region_ids"]), None)
+            if description:
+                selected = [description]
+                text += " " + description["text"]
+        return {
+            "region_id": region_id,
+            "question": question,
+            "answer": text,
+            "evidence_chunk_ids": [chunk["chunk_id"] for chunk in selected],
+            "highlight_region_id": region_id,
+            "highlight_polygon": region["polygon"],
+            "grounding": "sam3_candidate" if is_candidate else ("available_chunks" if selected else "region_annotation"),
+        }
+
+    candidates = [c for c in result.chunks if not c["region_ids"]]
     def score(chunk: dict[str, Any]) -> tuple[int, int, str]:
         words = {t.lower() for t in re.findall(r"[\w가-힣]+", chunk["text"]) if len(t) > 1}
-        exact_region = int(region_id is not None and region_id in chunk["region_ids"])
-        return (exact_region, len(tokens & words), chunk["chunk_id"])
+        return (len(tokens & words), 0, chunk["chunk_id"])
     selected = sorted(candidates, key=score, reverse=True)[:3]
-    region_name = "작품 전체" if region_id is None else f"{region_id} ({by_id[region_id].get('label', '영역')})"
     if not selected:
-        text = f"{region_name}에 연결된 검토 완료 설명 자료가 아직 없습니다."
+        text = "작품 전체에 연결된 설명 자료가 없습니다."
     else:
-        text = f"{region_name}에 연결된 자료입니다: " + " / ".join(c["text"] for c in selected)
-    return {"region_id": region_id, "question": question, "answer": text, "evidence_chunk_ids": [c["chunk_id"] for c in selected], "highlight_region_id": region_id, "highlight_polygon": by_id[region_id]["polygon"] if region_id else None, "grounding": "available_chunks" if selected else "no_evidence"}
+        text = "작품 설명 자료입니다: " + " / ".join(c["text"] for c in selected)
+    return {"region_id": None, "question": question, "answer": text, "evidence_chunk_ids": [c["chunk_id"] for c in selected], "highlight_region_id": None, "highlight_polygon": None, "grounding": "available_chunks" if selected else "no_evidence"}
 
 
 def export(result: PrototypeResult, path: str | Path) -> None:
