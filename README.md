@@ -1,6 +1,8 @@
-# TacGen prototype
+# Tactile-Artwork
 
-An annotation-backed MVP for the proposal's artwork-to-tactile-map and region-aware curation flow. It includes input validation, region polygon rasterization, Semantic Chunking, Material-Sensory Map export, touched-coordinate lookup, evidence-grounded Korean responses, and region highlight geometry.
+Transforms key objects in artworks into tactile graphics for refreshable tactile displays, making art more accessible to people who are blind or have low vision.
+
+An annotation-backed MVP for the artwork-to-tactile-map and region-aware curation flow. It includes input validation, region polygon rasterization, Semantic Chunking, Material-Sensory Map export, touched-coordinate lookup, evidence-grounded Korean responses, and region highlight geometry.
 
 ## Run
 
